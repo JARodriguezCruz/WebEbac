@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios — EbacWebApp</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #f8f9fa; }
+        h1 { color: #333; }
+        .btn { display: inline-block; padding: .5rem 1rem; background: #007bff;
+            color: white; text-decoration: none; border-radius: 4px; margin-bottom: 1rem; }
+        .btn:hover { background: #0056b3; }
+        table { width: 100%; border-collapse: collapse; background: white;
+            box-shadow: 0 1px 4px rgba(0,0,0,.1); border-radius: 6px; overflow: hidden; }
+        th { background: #007bff; color: white; padding: .8rem 1rem; text-align: left; }
+        td { padding: .7rem 1rem; border-bottom: 1px solid #eee; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f1f7ff; }
+        .empty { text-align: center; color: #888; padding: 2rem; }
+    </style>
+</head>
+<body>
+
+<h1>👥 Lista de Usuarios</h1>
+<a class="btn" th:href="@{/usuarios/form}">+ Nuevo Usuario</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Nombre</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Teléfonos</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(usuarios)}">
+        <td colspan="5" class="empty">No hay usuarios registrados.</td>
+    </tr>
+    <tr th:each="u : ${usuarios}">
+        <td th:text="${u.id}"></td>
+        <td th:text="${u.nombre}"></td>
+        <td th:text="${u.username}"></td>
+        <td th:text="${u.email ?: '—'}"></td>
+        <td>
+                <span th:each="t, iter : ${u.telefonos}">
+                    <span th:text="${t.numero}"></span>
+                    <span th:if="${!iter.last}">, </span>
+                </span>
+            <span th:if="${#lists.isEmpty(u.telefonos)}">—</span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

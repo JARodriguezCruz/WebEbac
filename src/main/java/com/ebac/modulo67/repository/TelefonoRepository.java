@@ -1,0 +1,11 @@
+package com.ebac.modulo67.repository;
+
+import com.ebac.modulo67.dto.Telefono;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface TelefonoRepository extends JpaRepository<Telefono, Long> {
+
+    List<Telefono> findByUsuarioId(Long usuarioId);
+}
